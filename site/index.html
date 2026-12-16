@@ -58,18 +58,63 @@ const txt=(id,value)=>{$(id).textContent=value};
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
 function urlAllowed(url){try{let u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
 function link(c,label,cls){const a=el('a',cls,label);a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.title=c.title||c.url;return a}
+// Model text is untrusted: render with text nodes and vetted citation URLs, never innerHTML.
+function appendFormatted(parent,text){
+  // The forecast is intended as prose. Remove stray Markdown heading/list markers
+  // and render common inline emphasis instead of exposing the delimiters.
+  const clean=text.replace(/(^|\n)[ \t]*#{1,6}[ \t]+/g,'$1').replace(/(^|\n)[ \t]*[-*][ \t]+/g,'$1• ');
+  const pattern=/\*\*([^*\n]+)\*\*|__([^_\n]+)__|\*([^*\n]+)\*|_([^_\n]+)_|`([^`\n]+)`/g;
+  let last=0;
+  for(const m of clean.matchAll(pattern)){
+    parent.append(document.createTextNode(clean.slice(last,m.index)));
+    const strong=m[1]!==undefined||m[2]!==undefined;
+    const tag=strong?'strong':m[5]!==undefined?'code':'em';
+    parent.append(el(tag,'',m[1]??m[2]??m[3]??m[4]??m[5]));
+    last=m.index+m[0].length;
+  }
+  parent.append(document.createTextNode(clean.slice(last)));
+}
 function showAnalysis(parent,sources,record){
   parent.replaceChildren();sources.replaceChildren();
-  const chars=Array.from(record.analysis||'');
+  const raw=record.analysis||'';
+  const chars=Array.from(raw);
   const valid=(record.citations||[]).filter(c=>urlAllowed(c.url)&&Number.isInteger(c.end)&&c.end>=0&&c.end<=chars.length);
   const links=[...new Map(valid.map(c=>[c.url,c])).values()];
   const refs=new Map(links.map((c,i)=>[c.url,i+1]));
-  let last=0;
-  for(const c of valid.sort((a,b)=>a.end-b.end)){
-    parent.append(document.createTextNode(chars.slice(last,c.end).join('')));
-    parent.append(link(c,'['+refs.get(c.url)+']','citation')); last=c.end;
+  const edits=[],consumed=new Set();
+  // Responses can contain a literal ([publisher](https://...)) in the annotated range.
+  // Replace it with the numbered citation, not with the raw Markdown plus a duplicate marker.
+  const markdown=/\(\[([^\]\n]+)\]\(([^\s)]+)\)\)|\[([^\]\n]+)\]\(([^\s)]+)\)/g;
+  for(const m of raw.matchAll(markdown)){
+    const start=Array.from(raw.slice(0,m.index)).length;
+    const end=start+Array.from(m[0]).length;
+    const url=m[2]??m[4];
+    const label=m[1]??m[3];
+    const source=links.find(c=>c.url===url);
+    if(source){
+      valid.forEach((c,i)=>{if(c.url===url&&c.end>=start&&c.end<=end)consumed.add(i)});
+      edits.push({start,end,source,label:''});
+    }else{
+      // Do not turn model-invented, unannotated links into trusted source links.
+      edits.push({start,end,label});
+    }
   }
-  parent.append(document.createTextNode(chars.slice(last).join('')));
+  valid.forEach((source,i)=>{
+    if(!consumed.has(i))edits.push({start:source.end,end:source.end,source,label:''});
+  });
+  let last=0;
+  const seen=new Set();
+  for(const edit of edits.sort((a,b)=>a.start-b.start||b.end-a.end)){
+    if(edit.start<last)continue;
+    appendFormatted(parent,chars.slice(last,edit.start).join(''));
+    if(edit.label)appendFormatted(parent,edit.label);
+    if(edit.source){
+      const key=edit.source.url+':'+edit.end;
+      if(!seen.has(key)){parent.append(link(edit.source,'['+refs.get(edit.source.url)+']','citation'));seen.add(key)}
+    }
+    last=edit.end;
+  }
+  appendFormatted(parent,chars.slice(last).join(''));
   for(const c of links){let host=new URL(c.url).hostname.replace(/^www\./,'');sources.append(link(c,'['+refs.get(c.url)+'] '+host,'source'))}
   sources.hidden=!links.length;
 }
