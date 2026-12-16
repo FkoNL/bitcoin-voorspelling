@@ -208,6 +208,9 @@ def main():
     data = load()
     now = utcnow()
     today = now.date()
+    # Only explicit manual starts may use the shorter daytime window.
+    allow_late = os.getenv("ALLOW_LATE_FORECAST", "false").lower() == "true"
+    end_hour = 23 if allow_late else MAX_HOUR_UTC
     data["last_attempt_at"] = iso(now)
     try:
         settle(data, now)
@@ -215,9 +218,9 @@ def main():
             data["status"] = {"state": "ok", "date": today.isoformat()}
             print("Vandaag is al voorspeld; niet overschrijven.")
             return
-        if now.hour >= MAX_HOUR_UTC:
+        if now.hour >= end_hour:
             data["status"] = {"state": "outside_window", "date": today.isoformat()}
-            print("Buiten het nachtelijke venster (00:00–06:00 UTC); geen late voorspelling.")
+            print(f"Buiten het toegestane voorspelvenster (00:00–{end_hour:02d}:00 UTC).")
             return
         market = candles(today - timedelta(days=14), today)
         if len(market) < 7 or (today - timedelta(days=1)).isoformat() not in market:
@@ -226,11 +229,12 @@ def main():
         # Fix the reference only AFTER the model output, avoiding hindsight.
         reference = ticker()
         recorded = as_dt(reference["observed_at"])
-        if recorded.date() != today or recorded.hour >= MAX_HOUR_UTC:
+        if recorded.date() != today or recorded.hour >= end_hour:
             raise RuntimeError("Analyse eindigde buiten het voorspelvenster")
         data["forecasts"].append({"date": today.isoformat(), "created_at": reference["observed_at"],
                                   "quote_at": reference["quote_at"], "ends_at": iso(midnight(today + timedelta(days=1))),
                                   "start_price": reference["price"], "model": MODEL,
+                                  "late_start": recorded.hour >= MAX_HOUR_UTC,
                                   "prompt_version": PROMPT_VERSION, **result, "outcome": None})
         data["status"] = {"state": "ok", "date": today.isoformat()}
         print(f"Voorspelling voor {today} vastgelegd.")

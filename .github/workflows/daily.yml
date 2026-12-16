@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       forecast:
-        description: 'Voorspelling bijwerken (alleen 00–06 UTC); anders alleen site publiceren'
+        description: 'Voorspelling bijwerken; anders alleen site publiceren'
         type: boolean
         default: true
+      allow_late:
+        description: 'Sta een verkorte voorspelling overdag toe (tot 23:00 UTC)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -26,7 +30,7 @@ permissions:
 
 jobs:
   forecast:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.forecast)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.forecast) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -45,6 +49,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ALLOW_LATE_FORECAST: ${{ (github.event_name == 'workflow_dispatch' && inputs.allow_late) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]')) }}
         run: python scripts/update.py
       - name: Bewaar het logboek
         if: always() && steps.update.outcome != 'skipped' && steps.update.outcome != ''

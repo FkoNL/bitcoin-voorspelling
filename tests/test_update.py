@@ -81,10 +81,22 @@ class UpdateTests(unittest.TestCase):
 
     def test_late_update_skips_ai(self):
         data={"forecasts":[]}
-        with patch.object(update,"load",return_value=data),patch.object(update,"utcnow",return_value=NOW.replace(hour=13)),patch.object(update,"save"),patch.object(update,"ask_ai") as ai:
+        with patch.dict(update.os.environ,{"ALLOW_LATE_FORECAST":"false"}),patch.object(update,"load",return_value=data),patch.object(update,"utcnow",return_value=NOW.replace(hour=13)),patch.object(update,"save"),patch.object(update,"ask_ai") as ai:
             update.main()
         ai.assert_not_called()
         self.assertEqual(data["status"]["state"],"outside_window")
+
+
+    def test_explicit_late_update_is_marked(self):
+        data={"forecasts":[]}
+        late=NOW.replace(hour=13)
+        market={(NOW.date()-update.timedelta(days=i)).isoformat():{"close":"100"} for i in range(1,15)}
+        quote={"price":"103","quote_at":update.iso(late),"observed_at":update.iso(late)}
+        with patch.dict(update.os.environ,{"ALLOW_LATE_FORECAST":"true"}),patch.object(update,"load",return_value=data),patch.object(update,"utcnow",return_value=late),patch.object(update,"save"),patch.object(update,"ticker",return_value=quote),patch.object(update,"candles",return_value=market),patch.object(update,"ask_ai",return_value={"prediction":"up","analysis":"Test","citations":[]}):
+            update.main()
+        self.assertTrue(data["forecasts"][0]["late_start"])
+        self.assertEqual(data["forecasts"][0]["created_at"],update.iso(late))
+        self.assertEqual(data["forecasts"][0]["ends_at"],"2026-12-17T00:00:00Z")
 
 
 if __name__ == "__main__":
