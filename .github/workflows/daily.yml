@@ -49,7 +49,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          ALLOW_LATE_FORECAST: ${{ (github.event_name == 'workflow_dispatch' && inputs.allow_late) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]')) }}
+          ALLOW_LATE_FORECAST: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.allow_late) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]')) }}
         run: python scripts/update.py
       - name: Bewaar het logboek
         if: always() && steps.update.outcome != 'skipped' && steps.update.outcome != ''
