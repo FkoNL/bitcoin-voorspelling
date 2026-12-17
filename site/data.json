@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T12:17:02Z",
-  "last_attempt_at": "2026-12-16T12:16:53Z",
+  "updated_at": "2026-12-17T06:00:28Z",
+  "last_attempt_at": "2026-12-17T06:00:28Z",
   "status": {
-    "state": "ok",
-    "date": "2026-12-16"
+    "state": "outside_window",
+    "date": "2026-12-17"
   },
   "forecasts": [
     {
@@ -32,7 +32,13 @@
           "title": "# Economic data calendar this week"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "43982.33",
+        "change_pct": 0.12032924594810727,
+        "actual": "up",
+        "result": "incorrect",
+        "checked_at": "2026-12-17T06:00:28Z"
+      }
     }
   ]
 }
