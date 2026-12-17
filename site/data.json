@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T06:00:28Z",
-  "last_attempt_at": "2026-12-17T06:00:28Z",
+  "updated_at": "2026-12-17T06:27:31Z",
+  "last_attempt_at": "2026-12-17T06:27:22Z",
   "status": {
-    "state": "outside_window",
+    "state": "ok",
     "date": "2026-12-17"
   },
   "forecasts": [
+    {
+      "date": "2026-12-17",
+      "created_at": "2026-12-17T06:27:31Z",
+      "quote_at": "2026-12-17T06:27:30Z",
+      "ends_at": "2026-12-18T00:00:00Z",
+      "start_price": "45020.82",
+      "model": "gpt-6.2-sol",
+      "late_start": true,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 18 december 2026 om 00:00 UTC lager sluit dan de koers direct na dit antwoord. Doorslaggevend zijn drie opeenvolgende lagere dagsloten in de aangeleverde reeks en de gemelde netto-uitstroom van $22,9 miljoen uit Amerikaanse spot-bitcoin-ETF’s op 16 december. ([decrypt.co](https://decrypt.co/?pub1slzn=774&utm_source=openai)) De recente Fed-verhoging weegt naar mijn inschatting op de risicobereidheid; het Britse rentebesluit van 17 december kan voor volatiliteit zorgen. ([federalreserve.gov](https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf?ftag=MSFd61514f&utm_source=openai#page=2)) Belangrijkste tegenfactor: de aangeleverde momentopname van $45.020,20 ligt circa 2,4% boven het vorige slot. Zonder voldoende geverifieerde actuele dollar-, liquiditeits-, on-chain- en derivatendata blijft de overtuiging laag. Die momentopname is niet de toetskoers.",
+      "citations": [
+        {
+          "start": 286,
+          "end": 352,
+          "url": "https://decrypt.co/?pub1slzn=774&utm_source=openai",
+          "title": "Decrypt: AI, Bitcoin, Culture, Gaming, and Crypto News - Decrypt"
+        },
+        {
+          "start": 500,
+          "end": 639,
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf?ftag=MSFd61514f&utm_source=openai#page=2",
+          "title": "Federal Reserve issues FOMC statement"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-16",
       "created_at": "2026-12-16T12:17:02Z",
