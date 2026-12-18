@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T06:27:31Z",
-  "last_attempt_at": "2026-12-17T06:27:22Z",
+  "updated_at": "2026-12-18T00:15:29Z",
+  "last_attempt_at": "2026-12-18T00:15:21Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
   "forecasts": [
+    {
+      "date": "2026-12-18",
+      "created_at": "2026-12-18T00:15:29Z",
+      "quote_at": "2026-12-18T00:15:29Z",
+      "ends_at": "2026-12-19T00:00:00Z",
+      "start_price": "45230",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Mijn hypothese: BTC/USD sluit op 19 december 2026 om 00:00 UTC lager dan de koers bij vastlegging direct na dit antwoord; de aangeleverde referentie is $45.238,08. De Fed en ECB verhoogden de rente, de dollar is sterk en recente rapportages wijzen op uitstroom uit Amerikaanse spot-Bitcoin-ETF’s. Dat geeft voor mij de doorslag. ([federalreserve.gov](https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm?utm_source=openai)) De belangrijkste tegenfactor is het koersherstel: de referentie ligt ruim boven de bodem van $42.450 op 16 december. Het rentebesluit van de Bank of Japan kan de richting nog kantelen. Zonder bevestigde actuele ETF-stromen, liquiditeitsdata of een nieuw regelgevingssignaal blijft mijn overtuiging laag. ([citibank.ae](https://www.citibank.ae/content/dam/cgcpc/ae/prelogin/www-citibank-ae/doc/en/pdf/wealth-management/weekly-market-analysis.pdf?icid=AECCCLICAT11&utm_source=openai#page=4))",
+      "citations": [
+        {
+          "start": 329,
+          "end": 441,
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm?utm_source=openai",
+          "title": "The Fed - December 8-9, 2026 FOMC Meeting"
+        },
+        {
+          "start": 746,
+          "end": 931,
+          "url": "https://www.citibank.ae/content/dam/cgcpc/ae/prelogin/www-citibank-ae/doc/en/pdf/wealth-management/weekly-market-analysis.pdf?icid=AECCCLICAT11&utm_source=openai#page=4",
+          "title": "The Short and Long | CIO Weekly Bulletin | December 15, 2026"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-17",
       "created_at": "2026-12-17T06:27:31Z",
@@ -32,7 +59,13 @@
           "title": "Federal Reserve issues FOMC statement"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "44770.85",
+        "change_pct": -0.5552320015495054,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2026-12-18T00:15:21Z"
+      }
     },
     {
       "date": "2026-12-16",
