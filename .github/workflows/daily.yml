@@ -1,6 +1,9 @@
 name: Bitcoin · dagelijkse voorspelling
 
 on:
+  # Reserve voor het geval de ChatGPT-startopdracht niet aankomt.
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       forecast:
@@ -28,7 +31,7 @@ permissions:
 
 jobs:
   forecast:
-    if: (github.event_name == 'workflow_dispatch' && inputs.forecast) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]'))
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.forecast) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -47,7 +50,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          ALLOW_LATE_FORECAST: ${{ (github.event_name == 'workflow_dispatch' && inputs.allow_late) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]')) }}
+          ALLOW_LATE_FORECAST: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.allow_late) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-now]')) }}
         run: python scripts/update.py
       - name: Bewaar het logboek
         if: always() && steps.update.outcome != 'skipped' && steps.update.outcome != ''
