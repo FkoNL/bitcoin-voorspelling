@@ -1,12 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T08:51:46Z",
-  "last_attempt_at": "2026-12-19T08:51:39Z",
+  "updated_at": "2026-12-20T00:14:05Z",
+  "last_attempt_at": "2026-12-20T00:13:57Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-19"
+    "date": "2026-12-20"
   },
   "forecasts": [
+    {
+      "date": "2026-12-20",
+      "created_at": "2026-12-20T00:14:05Z",
+      "quote_at": "2026-12-20T00:14:04Z",
+      "ends_at": "2026-12-21T00:00:00Z",
+      "start_price": "46872.79",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 21 december 2026 om 00:00 UTC lager staat dan bij vastlegging. De doorslag geeft dat de derde hogere dagsluiting in de aangeleverde reeks op ongeveer half zoveel volume kwam als de vorige, terwijl de meegegeven momentopname alweer onder die slotkoers lag. Gemelde netto-uitstroom uit Amerikaanse spot-bitcoin-ETF’s op 17 december en de recente renteverhoging van de Fed wegen voor mij ook neerwaarts. ([blockchainreporter.net](https://blockchainreporter.net/bitcoin-news-today/?utm_source=openai)) De belangrijkste tegenfactor is het koersherstel zelf: drie hogere slotkoersen op rij wijzen op opwaarts momentum. Actuele derivaten- en liquiditeitsgegevens kon ik niet betrouwbaar bevestigen; de overtuiging is laag.",
+      "citations": [
+        {
+          "start": 428,
+          "end": 524,
+          "url": "https://blockchainreporter.net/bitcoin-news-today/?utm_source=openai",
+          "title": "Bitcoin News Today (Dec 19, 2026): BTC Near $46,700"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-19",
       "created_at": "2026-12-19T08:51:46Z",
@@ -32,7 +53,13 @@
           "title": "Bitcoin remains subdued at $45,000, with BTC ETF outflows totaling $1.63 billion in December | Gate News"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "47045.29",
+        "change_pct": -0.017235736418622246,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2026-12-20T00:13:57Z"
+      }
     },
     {
       "date": "2026-12-18",
