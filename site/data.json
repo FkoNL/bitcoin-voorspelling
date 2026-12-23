@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T10:19:25Z",
-  "last_attempt_at": "2026-12-22T10:19:25Z",
+  "updated_at": "2026-12-23T00:19:44Z",
+  "last_attempt_at": "2026-12-23T00:19:36Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-22"
+    "date": "2026-12-23"
   },
   "forecasts": [
+    {
+      "date": "2026-12-23",
+      "created_at": "2026-12-23T00:19:44Z",
+      "quote_at": "2026-12-23T00:19:43Z",
+      "ends_at": "2026-12-24T00:00:00Z",
+      "start_price": "47710.06",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Mijn hypothese: BTC/USD sluit op 24 december 2026 om 00:00 UTC lager dan de koers direct na dit antwoord. De aangeleverde momentopname ($47.711,66 om 00:19:36 UTC) lag al onder het vorige slot, nadat BTC op 22 december vanaf $49.500 was teruggevallen. De Amerikaanse tienjaarsrente rond 5% en gemelde netto-uitstroom uit spot-ETF’s op 21 december geven voor mij de doorslag. ([admiralmarkets.com](https://admiralmarkets.com/analytics/traders-blog/bitcoin-price-today-22-december-2026?utm_source=openai)) Daartegenover staat de dagwinst van 6,6% op 22 december: het herstel kan doorzetten. De Amerikaanse PCE-publicatie kan het rentebeeld kantelen. ([usbank.com](https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-18-26.pdf?utm_source=openai#page=7)) Zonder bevestigde recentere ETF-stromen of actuele liquiditeits- en derivatendata is mijn vertrouwen laag.",
+      "citations": [
+        {
+          "start": 375,
+          "end": 503,
+          "url": "https://admiralmarkets.com/analytics/traders-blog/bitcoin-price-today-22-december-2026?utm_source=openai",
+          "title": "Bitcoin Price Today, 22 Dec 2026: BTC Dips Below $45K"
+        },
+        {
+          "start": 648,
+          "end": 810,
+          "url": "https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-18-26.pdf?utm_source=openai#page=7",
+          "title": "# Economic data calendar this week"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-22",
       "created_at": "2026-12-22T00:18:58Z",
@@ -38,7 +65,13 @@
           "title": "Inflation and how consumers feel about the economy remain the big focus this week"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "47976.41",
+        "change_pct": 6.826758475972646,
+        "actual": "up",
+        "result": "incorrect",
+        "checked_at": "2026-12-23T00:19:36Z"
+      }
     },
     {
       "date": "2026-12-21",
