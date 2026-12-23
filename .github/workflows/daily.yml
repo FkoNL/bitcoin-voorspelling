@@ -67,10 +67,11 @@ jobs:
     needs: forecast
     if: always() && !cancelled()
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     permissions:
       contents: read
       pages: write
+      actions: read
       id-token: write
     environment:
       name: github-pages
@@ -81,7 +82,29 @@ jobs:
           ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
+        id: upload
         with:
           path: site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wacht tot het Pages-artifact beschikbaar is
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME" --jq "[.artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false and (.id | tostring) == \"$ARTIFACT_ID\")] | length"); then
+              if [ "$count" = 1 ]; then
+                echo "Pages-artifact is beschikbaar: $ARTIFACT_ID"
+                exit 0
+              fi
+            fi
+            echo "Wacht op artifactmetadata ($attempt/12)"
+            sleep 5
+          done
+          echo "::error::Pages-artifact is na 60 seconden nog niet beschikbaar"
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
