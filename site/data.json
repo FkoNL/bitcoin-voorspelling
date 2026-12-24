@@ -1,12 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T10:09:17Z",
-  "last_attempt_at": "2026-12-23T10:09:17Z",
+  "updated_at": "2026-12-24T00:19:53Z",
+  "last_attempt_at": "2026-12-24T00:19:44Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-23"
+    "date": "2026-12-24"
   },
   "forecasts": [
+    {
+      "date": "2026-12-24",
+      "created_at": "2026-12-24T00:19:53Z",
+      "quote_at": "2026-12-24T00:19:52Z",
+      "ends_at": "2026-12-25T00:00:00Z",
+      "start_price": "46981.98",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 25 december 2026 om 00:00 UTC lager staat dan de koers direct na dit antwoord. Doorslaggevend: volgens de aangeleverde candles gaf BTC op 23 december circa 2% prijs, ondanks een stijgende Nasdaq. Die relatieve zwakte weegt voor mij zwaarder dan het positieve beurssentiment. ([apnews.com](https://apnews.com/article/e391baec6e3ee0bff2bbeaaaa1f896dd?utm_source=openai)) De Amerikaanse PCE-inflatie van 3,8% en de hoge obligatierentes versterken die neerwaartse inschatting. ([apnews.com](https://apnews.com/article/0024a851f47057354a90936febbffbc7?utm_source=openai)) Daar staat tegenover dat BTC nog boven het slot van 21 december staat. De verkorte kerstavondsessie kan uitslagen beide kanten op vergroten. ([kiplinger.com](https://www.kiplinger.com/investing/stocks/is-the-stock-market-open-on-christmas?utm_source=openai)) Zonder bevestigde actuele ETF-stromen, dollarbewegingen of derivaten- en on-chaingegevens blijft het vertrouwen laag.",
+      "citations": [
+        {
+          "start": 302,
+          "end": 395,
+          "url": "https://apnews.com/article/e391baec6e3ee0bff2bbeaaaa1f896dd?utm_source=openai",
+          "title": "How major US stock indexes fared Wednesday 12/23/2026"
+        },
+        {
+          "start": 500,
+          "end": 593,
+          "url": "https://apnews.com/article/0024a851f47057354a90936febbffbc7?utm_source=openai",
+          "title": "Fed's favored inflation measure shows prices climbed 3.8% last month, above central bank's target"
+        },
+        {
+          "start": 735,
+          "end": 852,
+          "url": "https://www.kiplinger.com/investing/stocks/is-the-stock-market-open-on-christmas?utm_source=openai",
+          "title": "Is the Stock Market Open on Christmas in 2026?"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-23",
       "created_at": "2026-12-23T00:19:44Z",
@@ -32,7 +65,13 @@
           "title": "# Economic data calendar this week"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "47002.85",
+        "change_pct": -1.482307924156876,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2026-12-24T00:19:44Z"
+      }
     },
     {
       "date": "2026-12-22",
