@@ -1,12 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T10:27:32Z",
-  "last_attempt_at": "2026-12-24T10:27:32Z",
+  "updated_at": "2026-12-25T00:18:07Z",
+  "last_attempt_at": "2026-12-25T00:18:00Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-24"
+    "date": "2026-12-25"
   },
   "forecasts": [
+    {
+      "date": "2026-12-25",
+      "created_at": "2026-12-25T00:18:07Z",
+      "quote_at": "2026-12-25T00:18:07Z",
+      "ends_at": "2026-12-26T00:00:00Z",
+      "start_price": "49204.08",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "up",
+      "analysis": "Mijn hypothese: BTC/USD sluit op 26 december 2026 om 00:00 UTC hoger dan de koers direct na dit antwoord; de aangeleverde $49.199,58 is alleen een momentopname. Doorslaggevend is dat BTC op 24 december 4,6% hoger sloot op meer volume dan de dag ervoor, terwijl de S&P 500 0,7% steeg en de Amerikaanse tienjaarsrente stabiel bleef op 5,03%. ([apnews.com](https://apnews.com/article/ceabc709c06e206927e661735bf34927?utm_source=openai)) Daartegenover staan netto-uitstromen uit Amerikaanse spot-Bitcoin-ETF’s over de week tot en met woensdag. ([financefeeds.com](https://financefeeds.com/bitcoin-price-today-near-49000-on-christmas-eve-with-19-8-million-back-into-etfs/?utm_source=openai)) De kerstsluiting van de NYSE kan de liquiditeit drukken; zonder geverifieerde actuele dollar-, orderboek- en derivatendata is mijn vertrouwen laag. ([nyse.com](https://www.nyse.com/trade/hours-calendars?ecid=PSBINSGCGAENND&utm_source=openai))",
+      "citations": [
+        {
+          "start": 340,
+          "end": 433,
+          "url": "https://apnews.com/article/ceabc709c06e206927e661735bf34927?utm_source=openai",
+          "title": "US stocks rise to the finish of a second straight winning week"
+        },
+        {
+          "start": 540,
+          "end": 686,
+          "url": "https://financefeeds.com/bitcoin-price-today-near-49000-on-christmas-eve-with-19-8-million-back-into-etfs/?utm_source=openai",
+          "title": "Bitcoin Price Today Near $49,000 on Christmas Eve, With $19.8 Million Back Into ETFs - FinanceFeeds"
+        },
+        {
+          "start": 835,
+          "end": 929,
+          "url": "https://www.nyse.com/trade/hours-calendars?ecid=PSBINSGCGAENND&utm_source=openai",
+          "title": "Holidays & Trading Hours"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-24",
       "created_at": "2026-12-24T00:19:53Z",
@@ -38,7 +71,13 @@
           "title": "Is the Stock Market Open on Christmas in 2026?"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "49181.35",
+        "change_pct": 4.6813054707358015,
+        "actual": "up",
+        "result": "incorrect",
+        "checked_at": "2026-12-25T00:18:00Z"
+      }
     },
     {
       "date": "2026-12-23",
