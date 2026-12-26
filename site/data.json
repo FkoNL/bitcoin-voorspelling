@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T08:41:16Z",
-  "last_attempt_at": "2026-12-26T08:41:14Z",
+  "updated_at": "2026-12-26T09:46:59Z",
+  "last_attempt_at": "2026-12-26T09:46:52Z",
   "status": {
-    "state": "error",
+    "state": "ok",
     "date": "2026-12-26"
   },
   "forecasts": [
+    {
+      "date": "2026-12-26",
+      "created_at": "2026-12-26T09:46:59Z",
+      "quote_at": "2026-12-26T09:46:58Z",
+      "ends_at": "2026-12-27T00:00:00Z",
+      "start_price": "48956.74",
+      "model": "gpt-6.2-sol",
+      "late_start": true,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 27 december 2026 om 00:00 UTC lager staat dan bij vastlegging direct na dit antwoord. De aangeleverde stand van $48.954,60 om 09:46:51 UTC lag circa 1,8% onder het vorige slot en net onder de bodem van 25 december. Die terugval weegt voor mij zwaarder dan de twee stijgende dagsloten ervoor en het betere Amerikaanse beurssentiment op kerstavond. ([apnews.com](https://apnews.com/article/ceabc709c06e206927e661735bf34927?utm_source=openai)) De recente Fed-renteverhoging biedt weinig steun; de Amerikaanse kerstsluiting beperkt verse marktsignalen. ([apnews.com](https://apnews.com/article/7e08ac5fc9aae1319b448aaea741e803?utm_source=openai)) Actuele dollar-, ETF-, liquiditeits-, on-chain- en derivatendata en nieuw regelgevingsnieuws kon ik niet betrouwbaar bevestigen. De overtuiging is laag; de aangeleverde quote is niet de vastleggingskoers.",
+      "citations": [
+        {
+          "start": 374,
+          "end": 467,
+          "url": "https://apnews.com/article/ceabc709c06e206927e661735bf34927?utm_source=openai",
+          "title": "US stocks rise to the finish of a second straight winning week"
+        },
+        {
+          "start": 576,
+          "end": 669,
+          "url": "https://apnews.com/article/7e08ac5fc9aae1319b448aaea741e803?utm_source=openai",
+          "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-25",
       "created_at": "2026-12-25T00:18:07Z",
