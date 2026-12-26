@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:39:18Z",
-  "last_attempt_at": "2026-12-25T10:39:18Z",
+  "updated_at": "2026-12-26T00:19:03Z",
+  "last_attempt_at": "2026-12-26T00:19:01Z",
   "status": {
-    "state": "ok",
-    "date": "2026-12-25"
+    "state": "error",
+    "date": "2026-12-26"
   },
   "forecasts": [
     {
@@ -38,7 +38,13 @@
           "title": "Holidays & Trading Hours"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "49873.28",
+        "change_pct": 1.360049817007045,
+        "actual": "up",
+        "result": "correct",
+        "checked_at": "2026-12-26T00:19:01Z"
+      }
     },
     {
       "date": "2026-12-24",
