@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T10:22:11Z",
-  "last_attempt_at": "2026-12-27T10:22:11Z",
+  "updated_at": "2026-12-28T00:21:36Z",
+  "last_attempt_at": "2026-12-28T00:21:30Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-27"
+    "date": "2026-12-28"
   },
   "forecasts": [
+    {
+      "date": "2026-12-28",
+      "created_at": "2026-12-28T00:21:36Z",
+      "quote_at": "2026-12-28T00:21:35Z",
+      "ends_at": "2026-12-29T00:00:00Z",
+      "start_price": "49240.48",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 29 december 2026 om 00:00 UTC lager sluit dan de koers direct na vastlegging. Doorslaggevend: in de aangeleverde reeks volgden twee lagere dagsloten op de top van 25 december, en de referentiequote van $49.232,92 ligt net onder het laatste slot. De recente Fed-verhoging naar 4,00–4,25% is een mogelijke tegenwind; de notulen verschijnen pas op 30 december. ([federalreserve.gov](https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm?utm_source=openai)) De belangrijkste tegenfactor is positief risicosentiment: de S&P 500 steeg op 24 december met 0,7%. ([apnews.com](https://apnews.com/article/dcbd87ad2f33878336d558458af1d023?utm_source=openai)) De overtuiging is laag: de quote bij vastlegging, actuele dollarstand, ETF-stromen en liquiditeits- en derivatendata zijn niet onafhankelijk bevestigd.",
+      "citations": [
+        {
+          "start": 385,
+          "end": 497,
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm?utm_source=openai",
+          "title": "The Fed - December 8-9, 2026 FOMC Meeting"
+        },
+        {
+          "start": 598,
+          "end": 691,
+          "url": "https://apnews.com/article/dcbd87ad2f33878336d558458af1d023?utm_source=openai",
+          "title": "How major US stock indexes fared Thursday 12/24/2026"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-27",
       "created_at": "2026-12-27T00:16:13Z",
@@ -32,7 +59,13 @@
           "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "49249.08",
+        "change_pct": -0.2639763156439837,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2026-12-28T00:21:30Z"
+      }
     },
     {
       "date": "2026-12-26",
