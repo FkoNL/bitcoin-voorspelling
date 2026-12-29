@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:37:46Z",
-  "last_attempt_at": "2026-12-28T11:37:46Z",
+  "updated_at": "2026-12-29T00:21:48Z",
+  "last_attempt_at": "2026-12-29T00:21:41Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-28"
+    "date": "2026-12-29"
   },
   "forecasts": [
+    {
+      "date": "2026-12-29",
+      "created_at": "2026-12-29T00:21:48Z",
+      "quote_at": "2026-12-29T00:21:47Z",
+      "ends_at": "2026-12-30T00:00:00Z",
+      "start_price": "48892.41",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Mijn hypothese: BTC/USD staat op 30 december 2026 om 00:00 UTC lager dan de koers direct na dit antwoord. Doorslaggevend zijn drie opeenvolgende lagere dagsloten en de meegeleverde peilkoers van $48.898,02, die onder het slot van 28 december ligt. Dalende Amerikaanse aandelen en de recente Fed-renteverhoging versterken mijn voorzichtige neerwaartse inschatting; de Fed-notulen verschijnen pas na het toetsmoment. ([apnews.com](https://apnews.com/article/a810c9f2147ee8a8e9b1cfc45771f3fe?utm_source=openai)) De belangrijkste tegenfactor is de gemelde netto-instroom van $281,7 miljoen in Amerikaanse spotbitcoin-ETF’s op 24 december. ([leprivatebanker.com](https://leprivatebanker.com/2026/12/25/bitcoin-update-back-above-50000-but-the-desks-bitcoin-regime-still-reads-contracting-liquidity-as-etf-selling-eases/?utm_source=openai)) Zonder bevestigde recentere ETF-stromen of actuele cijfers over de dollar en marktliquiditeit is de overtuiging laag.",
+      "citations": [
+        {
+          "start": 415,
+          "end": 508,
+          "url": "https://apnews.com/article/a810c9f2147ee8a8e9b1cfc45771f3fe?utm_source=openai",
+          "title": "US stocks slip following US strikes on Cuba, pullback in Big Tech stocks"
+        },
+        {
+          "start": 635,
+          "end": 833,
+          "url": "https://leprivatebanker.com/2026/12/25/bitcoin-update-back-above-50000-but-the-desks-bitcoin-regime-still-reads-contracting-liquidity-as-etf-selling-eases/?utm_source=openai",
+          "title": "Bitcoin Update: Back Above $50,000, but The Desk's Bitcoin Regime Still Reads Contracting Liquidity as ETF Selling Eases - The Private Banker"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-28",
       "created_at": "2026-12-28T00:21:36Z",
@@ -32,7 +59,13 @@
           "title": "How major US stock indexes fared Thursday 12/24/2026"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "48964.52",
+        "change_pct": -0.5604332045504025,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2026-12-29T00:21:41Z"
+      }
     },
     {
       "date": "2026-12-27",
