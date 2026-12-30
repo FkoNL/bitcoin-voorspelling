@@ -1,12 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T11:04:31Z",
-  "last_attempt_at": "2026-12-29T11:04:31Z",
+  "updated_at": "2026-12-30T00:16:27Z",
+  "last_attempt_at": "2026-12-30T00:16:20Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-29"
+    "date": "2026-12-30"
   },
   "forecasts": [
+    {
+      "date": "2026-12-30",
+      "created_at": "2026-12-30T00:16:27Z",
+      "quote_at": "2026-12-30T00:16:26Z",
+      "ends_at": "2026-12-31T00:00:00Z",
+      "start_price": "47953.67",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 31 december 2026 om 00:00 UTC lager sluit dan de koers bij vastlegging; de laatst aangeleverde quote is $47.961,46. Vier opeenvolgende lagere dagsloten geven de doorslag, samen met een dalende Nasdaq en een oplopende Amerikaanse tienjaarsrente op 29 december. ([apnews.com](https://apnews.com/article/a258be904578b15928e8122c9aebd531?utm_source=openai)) De belangrijkste tegenfactor: Amerikaanse spot-bitcoin-ETF’s boekten op 28 december circa $148 miljoen netto-instroom. ([tftc.io](https://www.tftc.io/bitcoin-etf-flows?utm_source=openai)) De Fed-notulen van 30 december kunnen het sentiment vóór het slot doen omslaan. ([federalreserve.gov](https://www.federalreserve.gov/newsevents/2026-december.htm?utm_source=openai)) Zonder bevestigde ETF-stromen voor 29 december of actuele gegevens over de dollar, liquiditeit en derivaten blijft dit een hypothese met lage overtuiging.",
+      "citations": [
+        {
+          "start": 287,
+          "end": 380,
+          "url": "https://apnews.com/article/a258be904578b15928e8122c9aebd531?utm_source=openai",
+          "title": "How major US stock indexes fared Tuesday 12/29/2026"
+        },
+        {
+          "start": 500,
+          "end": 568,
+          "url": "https://www.tftc.io/bitcoin-etf-flows?utm_source=openai",
+          "title": "Bitcoin ETF Flows Today: Latest Inflows & Outflows · TFTC"
+        },
+        {
+          "start": 649,
+          "end": 750,
+          "url": "https://www.federalreserve.gov/newsevents/2026-december.htm?utm_source=openai",
+          "title": "Federal Reserve Board - Calendar: December 2026"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-29",
       "created_at": "2026-12-29T00:21:48Z",
@@ -32,7 +65,13 @@
           "title": "Bitcoin Update: Back Above $50,000, but The Desk's Bitcoin Regime Still Reads Contracting Liquidity as ETF Selling Eases - The Private Banker"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "48029.25",
+        "change_pct": -1.7654273945587873,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2026-12-30T00:16:20Z"
+      }
     },
     {
       "date": "2026-12-28",
