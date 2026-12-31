@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:49:59Z",
-  "last_attempt_at": "2026-12-30T10:49:59Z",
+  "updated_at": "2026-12-31T00:14:03Z",
+  "last_attempt_at": "2026-12-31T00:13:56Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-30"
+    "date": "2026-12-31"
   },
   "forecasts": [
+    {
+      "date": "2026-12-31",
+      "created_at": "2026-12-31T00:14:03Z",
+      "quote_at": "2026-12-31T00:14:02Z",
+      "ends_at": "2027-01-01T00:00:00Z",
+      "start_price": "49929.56",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Mijn hypothese: BTC/USD sluit op 1 januari 2027 om 00:00 UTC lager dan de koers direct na dit antwoord. De doorslag geeft het zwakke risicosentiment: Amerikaanse aandelen daalden voor de derde sessie op rij, de Fed verhoogde in december de rente en de dollar werd op 30 december sterker. ([apnews.com](https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad?utm_source=openai)) De belangrijkste tegenfactor is dat BTC op 30 december volgens de aangeleverde candles circa 4% steeg en vlak onder $50.000 sloot. Dunne jaarultimo-handel kan bewegingen beide kanten op versterken. ([apnews.com](https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad?utm_source=openai)) De richting is daarom zeer onzeker; de aangeleverde $49.928,56 is een eerdere momentopname, niet de koers bij vastlegging.",
+      "citations": [
+        {
+          "start": 288,
+          "end": 381,
+          "url": "https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad?utm_source=openai",
+          "title": "Wall Street's losses mount in final stretch of 2026 as U.S. stocks fall for third straight day"
+        },
+        {
+          "start": 580,
+          "end": 673,
+          "url": "https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad?utm_source=openai",
+          "title": "Wall Street's losses mount in final stretch of 2026 as U.S. stocks fall for third straight day"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-30",
       "created_at": "2026-12-30T00:16:27Z",
@@ -38,7 +65,13 @@
           "title": "Federal Reserve Board - Calendar: December 2026"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "49949.03",
+        "change_pct": 4.161016247557278,
+        "actual": "up",
+        "result": "incorrect",
+        "checked_at": "2026-12-31T00:13:56Z"
+      }
     },
     {
       "date": "2026-12-29",
