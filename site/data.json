@@ -1,12 +1,45 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:01:38Z",
-  "last_attempt_at": "2026-12-31T11:01:38Z",
+  "updated_at": "2027-01-01T00:15:09Z",
+  "last_attempt_at": "2027-01-01T00:15:03Z",
   "status": {
     "state": "ok",
-    "date": "2026-12-31"
+    "date": "2027-01-01"
   },
   "forecasts": [
+    {
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T00:15:09Z",
+      "quote_at": "2027-01-01T00:15:09Z",
+      "ends_at": "2027-01-02T00:00:00Z",
+      "start_price": "49368.66",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Ik verwacht dat BTC/USD op 2 januari 2027 om 00:00 UTC lager staat dan bij vastlegging; de laatst aangeleverde referentie is $49.368,66 om 00:15:02 UTC op 1 januari. Doorslaggevend: op 31 december viel BTC na een piek boven $51.600 terug tot een slot onder $49.400, bij het hoogste volume van de afgelopen zeven dagsessies. Hogere Amerikaanse obligatierentes en dalende aandelen versterken het voorzichtige beeld. ([apnews.com](https://apnews.com/article/98875c4d203d516faf7cc4cf894e86a2?utm_source=openai)) Daartegenover staat de gemelde netto-instroom in Amerikaanse spot-Bitcoin-ETF’s op 30 december. ([coinmarketcap.com](https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026?utm_source=openai)) De NYSE is op nieuwjaarsdag gesloten; zonder geverifieerde actuele dollar-, liquiditeits- en derivatendata is dit een hypothese met lage zekerheid. ([nyse.com](https://www.nyse.com/trade/hours-calendars?ecid=MGMW%7B%7BreferId%7D%7D&utm_source=openai))",
+      "citations": [
+        {
+          "start": 414,
+          "end": 507,
+          "url": "https://apnews.com/article/98875c4d203d516faf7cc4cf894e86a2?utm_source=openai",
+          "title": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026"
+        },
+        {
+          "start": 604,
+          "end": 728,
+          "url": "https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026?utm_source=openai",
+          "title": "Bitcoin ETFs Head for First Year of Net Outflows at $7.3B | CoinMarketCap"
+        },
+        {
+          "start": 877,
+          "end": 980,
+          "url": "https://www.nyse.com/trade/hours-calendars?ecid=MGMW%7B%7BreferId%7D%7D&utm_source=openai",
+          "title": "Holidays & Trading Hours"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2026-12-31",
       "created_at": "2026-12-31T00:14:03Z",
@@ -32,7 +65,13 @@
           "title": "Wall Street's losses mount in final stretch of 2026 as U.S. stocks fall for third straight day"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "49315.76",
+        "change_pct": -1.2293318827564272,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2027-01-01T00:15:03Z"
+      }
     },
     {
       "date": "2026-12-30",
