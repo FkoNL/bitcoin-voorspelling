@@ -1,12 +1,39 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:10:53Z",
-  "last_attempt_at": "2027-01-01T11:10:53Z",
+  "updated_at": "2027-01-02T00:18:18Z",
+  "last_attempt_at": "2027-01-02T00:18:11Z",
   "status": {
     "state": "ok",
-    "date": "2027-01-01"
+    "date": "2027-01-02"
   },
   "forecasts": [
+    {
+      "date": "2027-01-02",
+      "created_at": "2027-01-02T00:18:18Z",
+      "quote_at": "2027-01-02T00:18:18Z",
+      "ends_at": "2027-01-03T00:00:00Z",
+      "start_price": "46875.05",
+      "model": "gpt-6.2-sol",
+      "late_start": false,
+      "prompt_version": "1.0",
+      "prediction": "down",
+      "analysis": "Mijn hypothese: BTC/USD sluit op 3 januari 2027 om 00:00 UTC lager dan de koers direct na dit antwoord. De aangeleverde momentopname ($46.848,73 om 00:18:10 UTC) lag circa 1% onder het vorige slot én onder het dieptepunt van 1 januari; die neerwaartse beweging geeft de doorslag. Nieuwjaarssluitingen beperken verse signalen van aandelen, dollar en rente. ([ir.theice.com](https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx?utm_source=openai)) De belangrijkste tegenfactor: Amerikaanse spot-Bitcoin-ETF’s boekten van 28 tot 30 december netto-instroom, ondanks voorlopige netto-uitstroom over december. ([cryptowatchdesk.com](https://cryptowatchdesk.com/news/etf-desk-december-2026-provisional-bitcoin-etf-outflows-1-51-billion?utm_source=openai)) Actuele liquiditeit, derivatenposities, on-chaingegevens en nieuwe regelgeving kon ik niet bevestigen. Daardoor is het vertrouwen laag: de doorbraak onder het vorige dieptepunt kan snel omslaan.",
+      "citations": [
+        {
+          "start": 356,
+          "end": 527,
+          "url": "https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx?utm_source=openai",
+          "title": "Intercontinental Exchange - NYSE Group Announces 2027, 2028 and 2029 Holiday and Early Closings Calendar"
+        },
+        {
+          "start": 686,
+          "end": 830,
+          "url": "https://cryptowatchdesk.com/news/etf-desk-december-2026-provisional-bitcoin-etf-outflows-1-51-billion?utm_source=openai",
+          "title": "Bitcoin ETFs show provisional $1.51B December outflow"
+        }
+      ],
+      "outcome": null
+    },
     {
       "date": "2027-01-01",
       "created_at": "2027-01-01T00:15:09Z",
@@ -38,7 +65,13 @@
           "title": "Holidays & Trading Hours"
         }
       ],
-      "outcome": null
+      "outcome": {
+        "end_price": "47320.01",
+        "change_pct": -4.149697399119198,
+        "actual": "down",
+        "result": "correct",
+        "checked_at": "2027-01-02T00:18:11Z"
+      }
     },
     {
       "date": "2026-12-31",
